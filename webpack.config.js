@@ -57,7 +57,7 @@ class MadSitePlugin {
       }, () => {
         // Read fresh, so the dev server picks up page.cjs and patches.cjs edits.
         delete require.cache[require.resolve('./mad/page.cjs')];
-        const {renderPage, renderLeaderboard} = require('./mad/page.cjs');
+        const {renderPage, renderLeaderboard, renderCrawler} = require('./mad/page.cjs');
 
         for (const dir of PUBLIC_DIRS) {
           compilation.contextDependencies.add(dir);
@@ -92,6 +92,8 @@ class MadSitePlugin {
         emitPages({pages: {'index.html': html}, ...game});
         // The public Sector Blitz leaderboard, at /sector-blitz and /sector-blitz/<sector>.
         emitPages(renderLeaderboard(bundle('sectorBlitz')));
+        // robots.txt and sitemap.xml, naming this site's host.
+        emitPages(renderCrawler());
       });
     });
   }
